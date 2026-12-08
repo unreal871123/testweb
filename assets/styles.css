@@ -1,6 +1,6 @@
 :root{
   --bg:#0b0b0b; --bg2:#05060a; --ink:#ffffff;
-  --green:#39ff14; --blue:#00e5ff; --pink:#ff2d78; --yellow:#ffd400; --purple:#a259ff;
+  --green:#39ff14; --blue:#00e5ff; --pink:#ff2d78; --yellow:#ffd400; --purple:#a259ff; --gold:#e3c27a;
   --rainbow:conic-gradient(from 200deg,#ff2d78,#ffd400,#39ff14,#00e5ff,#a259ff,#ff2d78);
   --shadow-hard:6px 6px 0 #0b0b0b;
 }
@@ -20,6 +20,7 @@ h2.title{font-family:var(--font-display);font-size:clamp(2.5rem,8vw,5rem);line-h
 .btn:hover{transform:translateY(-3px) rotate(-1deg)}
 .btn-yellow{background:var(--yellow);color:#0b0b0b;box-shadow:var(--shadow-hard)}
 .btn-outline{background:transparent;border-color:var(--green);color:var(--green)}
+.btn-gold{background:linear-gradient(180deg,#f3dca4,#b98f3e);color:#0b0b0b;box-shadow:var(--shadow-hard)}
 
 /* ---------- nav + marquee ---------- */
 .nav{position:sticky;top:0;z-index:50;background:rgba(11,11,11,.85);backdrop-filter:blur(8px);border-bottom:2px solid rgba(255,255,255,.08)}
@@ -44,6 +45,35 @@ h2.title{font-family:var(--font-display);font-size:clamp(2.5rem,8vw,5rem);line-h
 .hero-sub{font-weight:800;font-size:clamp(1.1rem,3vw,1.6rem);margin:1rem 0 .3rem}
 .hero-loc{opacity:.85;font-size:.95rem;margin-bottom:1.6rem}
 .hero-cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+
+/* ---------- game chooser ---------- */
+.choose-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,3vw,2rem)}
+.game-card{display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:#141414;border:3px solid var(--blue);box-shadow:var(--shadow-hard);transition:transform .15s ease}
+.game-card:hover{transform:translateY(-6px) rotate(-1deg)}
+.game-card img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.game-escape{border-color:var(--gold)}
+.game-escape img{object-position:50% 55%}
+.game-body{padding:1.4rem 1.5rem 1.6rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.game-tag{font-family:var(--font-marker);color:var(--green);font-size:.95rem}
+.game-escape .game-tag,.game-escape .game-go{color:var(--gold)}
+.game-card h3{font-family:var(--font-display);font-size:clamp(1.8rem,4vw,2.6rem);line-height:1;text-transform:uppercase;letter-spacing:1px}
+.game-card p{opacity:.85}
+.game-go{margin-top:auto;padding-top:.6rem;font-family:var(--font-display);letter-spacing:1px;color:var(--yellow);font-size:1.15rem}
+
+/* ---------- escape room ---------- */
+.escape{background:radial-gradient(ellipse at 30% 40%,#2a241a 0,#0d0c0a 60%,var(--bg) 100%)}
+.escape-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(1.5rem,5vw,4rem);align-items:center}
+.escape-poster img{width:100%;border-radius:20px;border:3px solid var(--gold);box-shadow:0 0 60px rgba(227,194,122,.25)}
+.escape-new{display:inline-block;font-family:var(--font-display);letter-spacing:2px;text-transform:uppercase;font-size:.85rem;color:#0b0b0b;background:var(--gold);padding:.35em 1em;border-radius:999px;margin-bottom:1rem}
+.escape .title{color:var(--gold)}
+.escape-sub{letter-spacing:.5em;text-transform:uppercase;font-weight:600;opacity:.8;margin:.5rem 0 1.2rem}
+.escape-story{font-size:1.1rem;line-height:1.6;opacity:.92;max-width:52ch}
+.escape-stats{list-style:none;display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:1rem 2rem;margin:1.6rem 0 1.2rem}
+.escape-stats b{display:block;font-family:var(--font-display);font-size:1.7rem;color:var(--gold);line-height:1.1;white-space:nowrap}
+.escape-stats span{text-transform:uppercase;letter-spacing:2px;font-size:.7rem;opacity:.7}
+.escape-note{font-size:.9rem;opacity:.8;margin-bottom:1.4rem}
+.party-escape{margin-top:1rem}
+.party-escape a{color:var(--gold);font-weight:600}
 
 /* ---------- happy hour ---------- */
 .hh{background:var(--bg)}
@@ -103,7 +133,9 @@ h2.title{font-family:var(--font-display);font-size:clamp(2.5rem,8vw,5rem);line-h
   .nav-toggle{display:block;margin-left:auto}
   .nav.open .nav-links{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:#0b0b0b;padding:1rem 6%}
   .nav.open .nav-cta{display:inline-block;margin:0 6% 1rem}
-  .party-grid{grid-template-columns:1fr}
+  .party-grid,.choose-grid,.escape-grid{grid-template-columns:1fr}
+  .escape-stats{grid-template-columns:1fr 1fr}
+  .escape-poster{max-width:420px;margin-inline:auto}
 }
 
 /* ---------- motion ---------- */
@@ -112,5 +144,5 @@ h2.title{font-family:var(--font-display);font-size:clamp(2.5rem,8vw,5rem);line-h
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none;transition:none}
-  .btn:hover,.price-card:hover,.gal-item:hover{transform:none}
+  .btn:hover,.price-card:hover,.gal-item:hover,.game-card:hover{transform:none}
 }

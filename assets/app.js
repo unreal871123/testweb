@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
         '• Preferred date:',
         '• Preferred time:',
         '• Number of guests / players:',
-        '• Room (Small Game / Big Game / + Party Room / Whole Place):',
+        '• Room (RGB Game Room / + Party Room / Whole Place):',
         '• Occasion (birthday, etc.):',
         '',
         'My questions:',
